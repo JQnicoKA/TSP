@@ -18,19 +18,31 @@ Ce problème est NP-difficile : le nombre de tournées possibles explose avec le
 
 ## Résultats
 
-Résultats sur une instance de 100 villes :
+Les trois méthodes sont comparées sur une même instance de 100 villes, dont la tournée optimale, calculée par une méthode exacte, a un coût de **8 185**.
 
-| Méthode | Coût (notebook) | Coût moyen (5 graines) | Temps de calcul |
-|---|---:|---:|---:|
-| Recuit simulé (2-opt) | 9 198 | 8 901 | environ 4 s |
-| Colonie de fourmis | 9 807 | 9 681 | environ 53 s |
-| Algorithme génétique | 18 956 | 18 767 | environ 3 s |
+| Méthode | Coût moyen | Min – max | Écart moyen à l'optimum | Temps de calcul |
+|---|---:|---:|---:|---:|
+| **Recuit simulé (2-opt)** | **8 901** | 8 737 – 9 027 | **+9 %** | environ 4 s |
+| Colonie de fourmis | 9 681 | 9 464 – 9 848 | +18 % | environ 53 s |
+| Algorithme génétique | 18 767 | 18 102 – 19 916 | +129 % | environ 3 s |
 
-La colonne « notebook » correspond à l'exécution visible dans chaque notebook (graine 42). La moyenne porte sur les graines 0 à 4.
+*Coûts sur 5 exécutions (graines 0 à 4). Les temps dépendent de la machine.*
 
-Le recuit simulé donne ici les meilleures tournées, pour un temps de calcul bien inférieur à celui de la colonie de fourmis. L'algorithme génétique est rapide, mais nettement moins performant avec ces paramètres.
+### Tournées obtenues
 
-Les temps dépendent de la machine.
+![Tournées trouvées par le recuit simulé, la colonie de fourmis et l'algorithme génétique](images/tournees.png)
+
+### Convergence
+
+![Meilleur coût trouvé en fonction du nombre de tournées évaluées](images/convergence.png)
+
+*Les deux figures montrent les exécutions des notebooks (graine 42).*
+
+### Analyse
+
+- **Recuit simulé** : le meilleur compromis. Le mouvement 2-opt supprime efficacement les croisements, pour quelques secondes de calcul.
+- **Colonie de fourmis** : elle trouve de bonnes tournées en évaluant peu de solutions, car la distance guide la construction. Chaque tournée est en revanche coûteuse à construire, puis les progrès ralentissent.
+- **Algorithme génétique** : rapide, mais loin de l'optimum. La population est petite (8 individus) et la mutation, qui échange deux villes, corrige mal les croisements. Une population plus grande et une mutation 2-opt sont des pistes d'amélioration.
 
 ## Utilisation
 
