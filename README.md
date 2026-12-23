@@ -15,7 +15,6 @@ Ce problème est NP-difficile : le nombre de tournées possibles explose avec le
 | [`01_recuit_simule.ipynb`](01_recuit_simule.ipynb) | Recuit simulé |
 | [`02_algorithme_genetique.ipynb`](02_algorithme_genetique.ipynb) | Algorithme génétique |
 | [`03_colonie_de_fourmis.ipynb`](03_colonie_de_fourmis.ipynb) | Colonie de fourmis (ACO) |
-| [`Rapport_projet.pdf`](Rapport_projet.pdf) | Rapport : réglage des paramètres et comparaison des méthodes |
 
 ## Résultats
 
@@ -32,16 +31,6 @@ La colonne « notebook » correspond à l'exécution visible dans chaque noteboo
 Le recuit simulé donne ici les meilleures tournées, pour un temps de calcul bien inférieur à celui de la colonie de fourmis. L'algorithme génétique est rapide, mais nettement moins performant avec ces paramètres.
 
 Les temps dépendent de la machine.
-
-### Différences avec le rapport
-
-Le rapport décrit la première version du projet, où la colonie de fourmis donnait les meilleurs résultats. Depuis, le code a évolué :
-
-- **recuit simulé** : le voisinage inverse un tronçon de la tournée (2-opt) au lieu d'échanger deux villes ;
-- **algorithme génétique** : le taux de croisement est réellement pris en compte. Il était sans effet auparavant, donc l'analyse de ce paramètre dans le rapport n'est plus valable ;
-- **colonie de fourmis** : le premier trajet de chaque fourmi ne reçoit plus deux fois des phéromones.
-
-Les coûts du rapport ont aussi été obtenus sur d'autres instances et ne sont pas comparables à ceux ci-dessus.
 
 ## Utilisation
 
